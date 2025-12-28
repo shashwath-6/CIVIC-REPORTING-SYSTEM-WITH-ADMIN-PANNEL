@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Issue Statistics</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    header {
+      background: #1f2937;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stats-container {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin: 2rem;
+    }
+    .stat-card {
+      background: #fff;
+      padding: 2rem;
+      margin: 1rem;
+      border-radius: 10px;
+      width: 200px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .stat-card h2 {
+      margin: 0.5rem 0;
+      font-size: 2rem;
+      color: #1f2937;
+    }
+    .chart-container {
+      width: 80%;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Civic Issue Statistics</h1>
+</header>
+
+<div class="stats-container">
+  <div class="stat-card">
+    <i class="fas fa-hourglass-start fa-2x"></i>
+    <h2 id="pending-count"></h2>
+    <p>Pending Issues</p>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-spinner fa-2x"></i>
+    <h2 id="inprogress-count"></h2>
+    <p>In-Progress Issues</p>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-check-circle fa-2x"></i>
+    <h2 id="resolved-count"></h2>
+    <p>Resolved Issues</p>
+  </div>
+</div>
+
+<div class="chart-container">
+  <canvas id="priorityChart" width="400" height="200"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Generate random counts
+  const pending = Math.floor(Math.random() * 50) + 10;
+  const inProgress = Math.floor(Math.random() * 30) + 5;
+  const resolved = Math.floor(Math.random() * 70) + 20;
+
+  document.getElementById('pending-count').textContent = pending;
+  document.getElementById('inprogress-count').textContent = inProgress;
+  document.getElementById('resolved-count').textContent = resolved;
+
+  // Generate random priority distribution
+  const priorities = [
+    Math.floor(Math.random() * 20) + 5,
+    Math.floor(Math.random() * 20) + 5,
+    Math.floor(Math.random() * 20) + 5,
+    Math.floor(Math.random() * 20) + 5,
+    Math.floor(Math.random() * 20) + 5,
+  ];
+
+  const ctx = document.getElementById('priorityChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Low', '2', '3', '4', 'High'],
+      datasets: [{
+        label: 'Number of Issues',
+        data: priorities,
+        backgroundColor: '#2563eb'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        title: {
+          display: true,
+          text: 'Issue Priority Distribution'
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { stepSize: 5 }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>

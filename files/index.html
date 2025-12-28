@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Civic Sense Reporting System</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      margin: 0;
+      background: #f9fafb;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: #2563eb;
+      padding: 16px 0;
+      color: white;
+      font-weight: 500;
+      font-size: 16px;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      transition: opacity 0.2s ease-in-out;
+    }
+    .navbar a:hover {
+      opacity: 0.8;
+    }
+
+    /* Main Container */
+    .container {
+      display: flex;
+      justify-content: space-between;
+      padding: 40px 60px;
+      flex: 1;
+      gap: 40px;
+    }
+
+    /* Left Section */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .main h1 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 600px;
+      width: 100%;
+    }
+    .btn {
+      font-family: "Poppins", sans-serif;
+      background: #fff;
+      border: 3px solid #2563eb;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 27px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #2563eb;
+      padding: 28px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(37,99,235,0.25);
+      background: #f0f7ff;
+    }
+    .btn:active {
+      transform: scale(0.96);
+    }
+    .btn span {
+      font-size: 34px;
+      color: #2563eb;
+    }
+
+    /* Right Sidebar */
+    .sidebar {
+      width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: #f9fafb;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: background 0.2s ease;
+    }
+    .status:hover {
+      background: #f1f5f9;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    .pending { background: #fbbf24; }
+    .progress { background: #3b82f6; }
+    .resolved { background: #22c55e; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      background: #f3f4f6;
+      color: #374151;
+      margin-top: auto;
+    }
+    footer a {
+      margin: 0 12px;
+      color: #2563eb;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    footer a:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="report.html">Report Issue</a>
+<!--  <a href="chat_bot.html">Chatbot Assistant</a>-->
+  <a href="sign_up.html">My Account</a>
+  <a href="chat_bot.html">About / Help</a>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+  <!-- Left Section -->
+  <div class="main">
+    <h1>Welcome to the Civic Sense Reporting System</h1>
+    <div class="buttons">
+      <a href="/report" class="btn" style="text-decoration:none;"><span>📷</span> Report an Issue</a>
+      <a href="/track" class="btn" style="text-decoration:none;"><span>📊</span> Track My Reports</a>
+      <a href="/community" class="btn" style="text-decoration:none;"><span>💬</span> Community Board</a>
+      <a href="/chatbot" class="btn" style="text-decoration:none;"><span>🤖</span> Chatbot Help</a>
+    </div>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="sidebar">
+    <div class="card">
+      <h3>Status Checker</h3>
+      <!-- Empty list placeholder -->
+      <p style="color:#6b7280; font-size:14px; text-align:center;">No issues reported yet.</p>
+    </div>
+
+    <div class="card">
+      <h3>Community Board</h3>
+      <!-- Empty list placeholder -->
+      <p style="color:#6b7280; font-size:14px; text-align:center;">No community updates available.</p>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Footer -->
+<footer>
+  <a href="#">Contact Us</a> |
+  <a href="#">Privacy Policy</a> |
+  <a href="#">Terms</a>
+</footer>
+</body>
+</html>

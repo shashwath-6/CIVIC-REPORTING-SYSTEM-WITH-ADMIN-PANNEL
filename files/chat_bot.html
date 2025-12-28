@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HELPER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            flex-direction: row;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #2f3542;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        .message {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-end;
+        }
+        .message.you {
+            flex-direction: row-reverse;
+        }
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ced6e0;
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2f3542;
+        }
+        .bubble {
+            max-width: 60%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            position: relative;
+            font-size: 14px;
+        }
+        .bubble.peki {
+            background-color: #ffffff;
+            border: 1px solid #dfe4ea;
+        }
+        .bubble.you {
+            background-color: #70a1ff;
+            color: white;
+        }
+        .timestamp {
+            font-size: 10px;
+            color: #57606f;
+            margin-top: 3px;
+            text-align: right;
+        }
+        .input-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 20px;
+            border: 1px solid #dfe4ea;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #2ed573;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .quick-reply {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .quick-reply button {
+            background-color: #1e90ff;
+        }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <h2>HELPER</h2>
+    <p>Your virtual helper</p>
+</div>
+
+<div class="chat-container">
+    <div class="messages" id="chat"></div>
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type a message..." />
+        <button id="sendBtn">Send</button>
+    </div>
+</div>
+
+<!-- External script -->
+<script src="chat_bot.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Track My Reports</title>
+</head>
+<body style="font-family: Arial, sans-serif; background:#f9fafb; display:flex; justify-content:center; align-items:center; height:100vh;">
+
+<div style="background:white; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); width:400px;">
+  <h2 style="text-align:center; color:#2563eb;">Track My Reports</h2>
+
+  <form id="trackForm" style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+    <input type="email" id="email" placeholder="Enter your email" required
+           style="padding:10px; border:1px solid #ccc; border-radius:6px;">
+    <button type="submit"
+            style="padding:10px; border:none; border-radius:6px; background:#2563eb; color:white; cursor:pointer;">
+      Track
+    </button>
+  </form>
+
+  <div id="results" style="margin-top:20px; font-size:14px; color:#333;"></div>
+</div>
+
+<script>
+  document.getElementById("trackForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+
+    try {
+      const res = await fetch(`/track?email=${encodeURIComponent(email)}`);
+      const data = await res.json();
+
+      document.getElementById("results").innerHTML = data.length
+              ? data.map(r => `
+              <div style="border:1px solid #ccc; border-radius:6px; padding:10px; margin-bottom:10px;">
+                <b>${r.name}</b><br>
+                ${r.description}<br>
+                Priority: ${r.priority}<br>
+                Date: ${new Date(r.created_at).toLocaleString()}
+              </div>
+            `).join("")
+              : "<p style='color:red;'>No reports found for this email.</p>";
+    } catch (err) {
+      console.error(err);
+      document.getElementById("results").innerHTML = "<p style='color:red;'>Error fetching reports.</p>";
+    }
+  });
+</script>
+
+</body>
+</html>
